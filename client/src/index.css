@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-dark: #0d6560;
+  --color-primary-light: #14b8a6;
+  --color-accent: #14b8a6;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.04);
+  --shadow-card-hover: 0 8px 30px rgb(15 118 110 / 0.12);
+
+  /* 8px spacing system */
+  --spacing-container: 16px;
+  --spacing-container-md: 20px;
+  --spacing-container-lg: 24px;
+  --spacing-section: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-gap-section: 48px;
+  --spacing-gap-card: 24px;
+  --spacing-gap-sm: 16px;
+  --max-width-container: 1440px;
+  --max-width-content: 1280px;
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
+  --height-input: 2.75rem;
+  --height-button-md: 2.75rem;
+  --height-button-sm: 2.25rem;
+  --height-button-lg: 3rem;
+
+  /* Fixed header */
+  --header-height: 64px;
+  --header-content-gap: 24px;
+
+  /* Vendor dashboard — matches storefront nav */
+  --color-vendor-nav: #0a4d3c;
+  --color-vendor-nav-active: #148271;
+  --color-vendor-cream: #f5f0e6;
+  --color-vendor-cream-hover: #ebe4d6;
+  --color-vendor-page-bg: #f4f7f6;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 128px;
+    --header-content-gap: 32px;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  color: #111827;
+  background: #f8fafc;
+  line-height: 1.7;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Layout: container & content ─── */
+.sv-container {
+  width: 100%;
+  max-width: var(--max-width-container);
+  margin-inline: auto;
+  padding-inline: var(--spacing-container);
+}
+
+@media (min-width: 640px) {
+  .sv-container {
+    padding-inline: var(--spacing-container-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-container {
+    padding-inline: var(--spacing-container-lg);
+  }
+}
+
+.sv-content {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin-inline: auto;
+}
+
+/* ─── Section & page vertical rhythm ─── */
+.sv-section {
+  padding-block: var(--spacing-section);
+}
+
+@media (min-width: 768px) {
+  .sv-section {
+    padding-block: var(--spacing-section-lg);
+  }
+}
+
+.sv-main {
+  flex: 1;
+  width: 100%;
+  padding-top: calc(var(--header-height) + var(--header-content-gap));
+}
+
+.sv-page {
+  padding-block: var(--spacing-section);
+}
+
+@media (min-width: 768px) {
+  .sv-page {
+    padding-block: var(--spacing-section-lg);
+  }
+}
+
+/* Page content below fixed header — no extra top padding */
+.sv-page-below-header {
+  padding-bottom: var(--spacing-section);
+}
+
+@media (min-width: 768px) {
+  .sv-page-below-header {
+    padding-bottom: var(--spacing-section-lg);
+  }
+}
+
+/* ─── Typography ─── */
+.sv-section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .sv-section-title {
+    font-size: 2rem;
+  }
+}
+
+.sv-page-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .sv-page-title {
+    font-size: 2.25rem;
+  }
+}
+
+.sv-page-subtitle {
+  color: #6b7280;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.sv-body {
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+/* ─── Cards ─── */
+.sv-card {
+  background: #fff;
+  border: 1px solid #f1f5f9;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-gap-card);
+}
+
+.sv-stat-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #f1f5f9;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-gap-card);
+  transition: box-shadow 0.2s;
+}
+
+.sv-stat-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ─── Grids ─── */
+.sv-grid-cards {
+  display: grid;
+  gap: var(--spacing-gap-card);
+}
+
+.sv-grid-section {
+  display: grid;
+  gap: var(--spacing-gap-section);
+}
+
+.sv-grid-sm {
+  display: grid;
+  gap: var(--spacing-gap-sm);
+}
+
+/* ─── Form controls ─── */
+.sv-input {
+  width: 100%;
+  height: var(--height-input);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-button);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sv-input:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 0.12);
+}
+
+.sv-select {
+  width: 100%;
+  height: var(--height-input);
+  padding: 0 2rem 0 1rem;
+  font-size: 0.875rem;
+  color: #111827;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-button);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sv-select:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 0.12);
+}
+
+.sv-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-sm);
+}
+
+.sv-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.375rem;
+}
+
+/* ─── Dashboard shell ─── */
+.sv-dashboard-sidebar {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sv-vendor-shell {
+  background-color: var(--color-vendor-page-bg);
+}
+
+.sv-vendor-sidebar {
+  background-color: var(--color-vendor-nav);
+}
+
+.sv-vendor-sidebar .sv-vendor-logo-accent {
+  color: var(--color-accent);
+}
+
+.sv-vendor-topbar {
+  background: #fff;
+  border-bottom: 3px solid var(--color-vendor-nav);
+}
+
+.sv-vendor-view-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 1rem;
+  border-radius: 9999px;
+  background: var(--color-vendor-cream);
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.sv-vendor-view-site:hover {
+  background: var(--color-vendor-cream-hover);
+}
+
+.sv-dashboard-main {
+  padding: var(--spacing-section) var(--spacing-container);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 640px) {
+  .sv-dashboard-main {
+    padding-inline: var(--spacing-container-md);
+  }
+}
+
+@media (min-width: 768px) {
+  .sv-dashboard-main {
+    padding-block: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-dashboard-main {
+    padding: 2.5rem var(--spacing-container-lg) 3rem;
+  }
+}
+
+.sv-dashboard-main-inner {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin-inline: auto;
+}
+
+.sv-dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-section);
+}
+
+.sv-dashboard-header {
+  margin-bottom: 0;
+}
+
+.sv-dashboard-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.sv-dashboard-header p {
+  color: #6b7280;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.sv-dashboard-welcome {
+  padding-bottom: 0.5rem;
+}
+
+.sv-dashboard-welcome-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .sv-dashboard-welcome-title {
+    font-size: 2rem;
+  }
+}
+
+.sv-dashboard-welcome-subtitle {
+  color: #6b7280;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  max-width: 36rem;
+}
+
+.sv-stat-card {
+  min-height: 168px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f766e;
+  border-radius: 3px;
+}
